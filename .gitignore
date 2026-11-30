@@ -1,0 +1,17 @@
+# API keys y configuración sensible
+reservas/api_keys.json
+
+# Datos de reservas locales
+data/reservations.json
+
+# Archivos de diagnóstico del servidor
+check.php
+fix_perms.php
+
+# Editores y OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
