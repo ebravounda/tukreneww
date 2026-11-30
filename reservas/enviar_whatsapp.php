@@ -45,11 +45,12 @@ function enviarWhatsappReserva(array $r): bool {
 
 // ── Envío via Evolution API ────────────────────────────────────
 function _ttn_evo_send(string $number, string $message): bool {
-    $url     = EVOLUTION_API_URL . '/message/sendText/' . EVOLUTION_INSTANCE;
+    $url     = EVOLUTION_API_URL . '/api/v1/send';
     $payload = json_encode([
-        'number'      => $number,
-        'options'     => ['delay' => 1200, 'presence' => 'composing'],
-        'textMessage' => ['text' => $message],
+        'instanceName' => EVOLUTION_INSTANCE,
+        'number'       => $number,
+        'type'         => 'text',
+        'message'      => $message,
     ]);
 
     $ch = curl_init($url);
@@ -58,7 +59,7 @@ function _ttn_evo_send(string $number, string $message): bool {
         CURLOPT_POST           => true,
         CURLOPT_POSTFIELDS     => $payload,
         CURLOPT_HTTPHEADER     => [
-            'apikey: ' . EVOLUTION_API_KEY,
+            'Authorization: Bearer ' . EVOLUTION_API_KEY,
             'Content-Type: application/json',
         ],
         CURLOPT_TIMEOUT => 15,

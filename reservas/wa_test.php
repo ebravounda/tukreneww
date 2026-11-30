@@ -38,11 +38,12 @@ $message = "✅ *Prueba TukTuk Norris*\n\n"
          . "Si recibes este mensaje, la integración de WhatsApp con Evolution API funciona correctamente. 🛺\n\n"
          . "_TukTuk Norris — Málaga_";
 
-$url     = EVOLUTION_API_URL . '/message/sendText/' . EVOLUTION_INSTANCE;
+$url     = EVOLUTION_API_URL . '/api/v1/send';
 $payload = json_encode([
-    'number'      => $number,
-    'options'     => ['delay' => 1200, 'presence' => 'composing'],
-    'textMessage' => ['text' => $message],
+    'instanceName' => EVOLUTION_INSTANCE,
+    'number'       => $number,
+    'type'         => 'text',
+    'message'      => $message,
 ]);
 
 $ch = curl_init($url);
@@ -53,7 +54,7 @@ curl_setopt_array($ch, [
     CURLOPT_TIMEOUT        => 15,
     CURLOPT_HTTPHEADER     => [
         'Content-Type: application/json',
-        'apikey: ' . EVOLUTION_API_KEY,
+        'Authorization: Bearer ' . EVOLUTION_API_KEY,
     ],
 ]);
 $body = curl_exec($ch);
