@@ -974,8 +974,12 @@
 			btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i>&nbsp; Enviando...';
 
 			// Combine prefix + number into hidden telefono field
-			const prefix = document.getElementById('tel_prefix').value;
-			const numero = document.getElementById('tel_numero').value.replace(/\s+/g, '');
+			const prefix = document.getElementById('tel_prefix').value; // e.g. "+34"
+			let numero = document.getElementById('tel_numero').value.replace(/[\s\-().]/g, '');
+			// Strip leading "+" or the country code digits if the user typed them already
+			numero = numero.replace(/^\+/, '');
+			const prefixDigits = prefix.replace(/^\+/, ''); // "34"
+			if (numero.startsWith(prefixDigits)) numero = numero.slice(prefixDigits.length);
 			document.getElementById('telefono').value = prefix + numero;
 
 			const formData = new FormData(this);
@@ -1015,7 +1019,9 @@
 					}
 				})
 				.catch(() => {
-					document.getElementById('alertaErr').style.display = 'block';
+					const err = document.getElementById('alertaErr');
+					err.textContent = 'Error: No se pudo conectar con el servidor. Por favor inténtalo de nuevo o llámanos.';
+					err.style.display = 'block';
 					document.getElementById('alertaOk').style.display = 'none';
 				})
 				.finally(() => {
